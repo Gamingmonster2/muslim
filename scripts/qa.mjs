@@ -145,6 +145,22 @@ const METRICS_SCRIPT = `(() => {
     dir: doc.dir,
     lang: doc.lang,
     title: document.title,
+    seo: {
+      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
+      description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? null,
+      robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null,
+      ogUrl: document.querySelector('meta[property="og:url"]')?.getAttribute('content') ?? null,
+      jsonLd: (() => {
+        const node = document.getElementById('seo-jsonld');
+        if (!node) return null;
+        try {
+          const parsed = JSON.parse(node.textContent || '{}');
+          return (parsed['@graph'] ?? []).map((item) => item['@type']);
+        } catch {
+          return 'invalid-json';
+        }
+      })(),
+    },
     h1: document.querySelector('h1')?.textContent?.trim() ?? null,
     colors: {
       body: style('body'),

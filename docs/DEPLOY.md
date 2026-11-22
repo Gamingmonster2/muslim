@@ -24,11 +24,14 @@
 | Build output directory | `dist` |
 | Root directory | `/` (اتركه فارغًا) |
 
-5. أضف متغيّر بيئة (Environment variables ← Production):
+5. أضف متغيّرَي بيئة (Environment variables ← Production):
 
 ```
 NODE_VERSION = 24
+SITE_URL     = https://your-domain.com
 ```
+
+> **`SITE_URL`** يُستخدم لتوليد `sitemap.xml` وربطه في `robots.txt` تلقائيًا أثناء البناء. اكتبه بلا `/` في النهاية. إن تركته فارغًا يُتخطّى توليد الخريطة ولن يفشل البناء.
 
 > **لماذا `--include=dev`؟** لأن Cloudflare قد يضبط `NODE_ENV=production` فيتجاهل حزم التطوير مثل Vite وTypeScript، فيفشل البناء. هذا الأمر يضمن تثبيتها.
 

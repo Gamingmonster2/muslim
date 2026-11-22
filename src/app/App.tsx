@@ -11,6 +11,7 @@ import { BottomNav } from "./BottomNav";
 import { Header } from "./Header";
 import { MiniPlayer } from "./MiniPlayer";
 import { getStoredTheme, toggleTheme, type Theme } from "./theme";
+import { useSeo } from "./useSeo";
 
 function Backdrop() {
   return (
@@ -42,6 +43,8 @@ export function App() {
     return current === "dark" ? "dark" : "light";
   });
   const location = useLocation();
+
+  useSeo();
 
   useEffect(() => {
     audioEngine.setPlaylist(allTracks);

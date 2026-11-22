@@ -15,7 +15,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/gen-sitemap.mjs",
+    "build:app": "tsc --noEmit && vite build",
+    "sitemap": "node scripts/gen-sitemap.mjs",
     "preview": "vite preview",
     "icons": "node scripts/gen-icons.mjs",
     "qa": "node scripts/qa.mjs http://localhost:4173/ home",

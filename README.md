@@ -19,6 +19,7 @@
 - **أدعية الشفاء** مع ذكر المرجع لكل دعاء.
 - **وضع نهاري وليلي** يتذكّر اختيارك.
 - **PWA**: تثبيت على الشاشة الرئيسية + عمل دون اتصال للواجهة والنصوص.
+- **مجهّز للفهرسة**: عنوان ووصف لكل صفحة، `sitemap.xml` يُولَّد آليًا، `robots.txt`، رابط canonical، وبيانات منظمة JSON-LD.
 - **بلا حساب، بلا تتبّع، بلا إعلانات.**
 
 ## الهوية البصرية
@@ -45,8 +46,9 @@
 ```bash
 npm install
 npm run dev        # تشغيل التطوير على http://localhost:5173
-npm run build      # بناء الإنتاج إلى مجلد dist
+npm run build      # بناء الإنتاج إلى dist (+ sitemap عند ضبط SITE_URL)
 npm run preview    # معاينة بناء الإنتاج
+npm run sitemap    # توليد sitemap.xml يدويًا (يتخطّاه إن لم يُضبط SITE_URL)
 ```
 
 ### توليد الأيقونات (عند تغيير الشعار)
@@ -89,6 +91,7 @@ npx wrangler pages deploy dist --project-name ruqyah-shariyyah
 ```
 
 📘 دليل مفصّل لربط النطاق المخصّص: [docs/DEPLOY.md](docs/DEPLOY.md)
+🔍 حالة الفهرسة وخطوات إظهار الموقع في محركات البحث: [docs/SEO.md](docs/SEO.md)
 
 ## بنية المشروع
 
